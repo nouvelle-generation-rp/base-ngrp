@@ -1,0 +1,17 @@
+/* Nouvelle Génération RP : le style commun. Changer une couleur ici la change dans le garage, NEO, le téléphone et le panel. */
+/* Police prévue : Barlow Condensed (licence SIL OFL), à installer à part. Sans elle, la police suivante de la liste est utilisée. */
+:root {
+  --vc-nuit: #160a2c;
+  --vc-nuit2: #231042;
+  --vc-carte: #2b1650;
+  --vc-trait: rgba(190, 140, 255, .22);
+  --vc-rose: #ff4fa3;
+  --vc-violet: #7b2ff7;
+  --vc-turquoise: #2de2e6;
+  --vc-orange: #ff9a5a;
+  --vc-texte: #fdf3ff;
+  --vc-doux: #c2a9e0;
+  --vc-couchant: linear-gradient(95deg, #7b2ff7 0%, #ff4fa3 55%, #ff9a5a 100%);
+  --vc-titre: "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;
+  --vc-texte-police: "Barlow Condensed", "Segoe UI", Arial, sans-serif;
+}

@@ -1,0 +1,65 @@
+/* Thème « Vice City » de Nouvelle Génération RP : coucher de soleil, néons rose et turquoise.
+   Ce fichier ne change que l'apparence : le supprimer (et sa ligne dans index.html) rend le thème d'origine. */
+
+[data-theme="dark"] {
+  --bg: #140a24;
+  --panel: #1d0f33;
+  --panel2: #231240;
+  --panel3: #2e1852;
+  --line: #43246e;
+  --text: #fdf1ff;
+  --muted: #b79bd6;
+  --accent: #ff2e88;
+  --accent2: #2de2e6;
+  --accent-soft: rgba(255, 46, 136, .18);
+  --ok: #2de2a6;
+  --ok-soft: rgba(45, 226, 166, .15);
+  --warn: #ffb457;
+  --warn-soft: rgba(255, 180, 87, .16);
+  --bad: #ff5470;
+  --bad-soft: rgba(255, 84, 112, .18);
+  --shadow: 0 0 0 1px rgba(255, 46, 136, .35), 0 0 60px rgba(255, 46, 136, .25), 0 30px 70px rgba(10, 3, 22, .7);
+}
+
+/* Le mode clair : la plage en journée */
+[data-theme="light"] {
+  --bg: #fff4ee;
+  --panel: #ffffff;
+  --panel2: #fff0f6;
+  --panel3: #ffe1ee;
+  --line: #f6cfe0;
+  --text: #2a1145;
+  --muted: #7d5f96;
+  --accent: #d91a6f;
+  --accent2: #0f9fb0;
+  --accent-soft: #ffe1ee;
+}
+
+:root { --sunset: linear-gradient(95deg, #7b2ff7 0%, #ff2e88 52%, #ff8a3d 100%); --radius: 14px; }
+
+.app { border-radius: 22px; }
+.app::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--sunset); z-index: 5; }
+
+[data-theme="dark"] .side { background: linear-gradient(180deg, #2a1050 0%, #1d0f33 45%, #3a0f3f 100%); }
+[data-theme="dark"] .main { background: radial-gradient(120% 70% at 85% 110%, rgba(255, 138, 61, .20), transparent 60%),
+  radial-gradient(90% 60% at 100% 0%, rgba(123, 47, 247, .22), transparent 65%), var(--bg); }
+
+.brand img { border-radius: 14px; box-shadow: 0 0 18px rgba(255, 46, 136, .5); }
+.brand-text b, .top h1 { font-style: italic; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; }
+.top h1 { background: var(--sunset); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+.nav-item { border-left: 3px solid transparent; }
+.nav-item.active { border-left-color: var(--accent); background: linear-gradient(90deg, var(--accent-soft), transparent); color: var(--text); }
+.nav-item.active svg { color: var(--accent2); filter: drop-shadow(0 0 5px var(--accent2)); }
+
+.btn:not(.ghost):not(.bad):not(.ok):not(.warn) { background: var(--sunset); border-color: transparent; color: #fff; }
+.btn:hover { filter: brightness(1.12); }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent2); box-shadow: 0 0 0 3px rgba(45, 226, 230, .2); }
+
+.banner { background: var(--sunset); color: #fff; }
+.modal-box { border: 1px solid var(--line); box-shadow: var(--shadow); }
+
+/* Vice City NGRP : les mêmes lettres que les autres interfaces. */
+body { font-family: var(--vc-texte-police, "Segoe UI", sans-serif); }
+.brand-text b, .top h1 { font-family: var(--vc-titre, "Arial Narrow", sans-serif); }
+.top h1 { font-size: 30px; }

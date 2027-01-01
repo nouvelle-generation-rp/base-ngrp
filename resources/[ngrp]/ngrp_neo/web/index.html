@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tablette de service</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="alerts" aria-live="polite"></div>
+<main id="tablet" class="hidden">
+  <nav id="rail"></nav>
+  <section id="main">
+    <header id="bar"><h1 id="title"></h1><span id="clock"></span><button type="button" class="quiet" data-act="theme" id="theme"></button><button type="button" class="quiet" data-act="close" id="close">Fermer</button></header>
+    <div id="body"></div>
+    <div id="toast" class="hidden" role="status"></div>
+  </section>
+</main>
+<div id="ticket" class="veil hidden"></div>
+<div id="dialog" class="veil hidden"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

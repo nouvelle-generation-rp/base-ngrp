@@ -1,0 +1,40 @@
+# Secrets et identité du serveur
+server.cfg
+sixm-secrets.cfg
+*.secret.cfg
+cles/
+.sixm
+.sixm-*
+.env
+*.pem
+*.key
+
+# Données produites par le serveur
+cache/
+logs/
+*.log
+detections.json
+reputation.json
+watchlist.json
+bans.json
+tickets.json
+*.sql.gz
+*.dump
+
+# Sauvegardes et copies de travail
+sauvegardes/
+*.bak
+*.old
+*.orig
+*.avant-*
+
+# Exécutables du serveur
+*.exe
+*.dll
+
+# Système et éditeurs
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,108 @@
+/* Bar-tabac NGRP, thème Vice City (couleurs et lettres : ressource ngrp_ui). */
+:root {
+  --rose: var(--vc-rose, #ff4fa3); --violet: var(--vc-violet, #7b2ff7); --turquoise: var(--vc-turquoise, #2de2e6); --peche: var(--vc-orange, #ff9a5a);
+  --texte: var(--vc-texte, #fff); --doux: var(--vc-doux, #cbb8e8);
+  --titre: var(--vc-titre, "Arial Narrow", sans-serif); --police: var(--vc-texte-police, "Segoe UI", sans-serif);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: transparent; color: var(--texte); user-select: none; font: 500 1.75vh/1.35 var(--police); }
+[hidden] { display: none !important; }
+button, input, select { font: inherit; color: inherit; outline: 0; border: 0; }
+input, select { background: #12062a; border-radius: 1vh; padding: .9vh 1.2vh; min-width: 0; box-shadow: inset 0 0 0 .14vh rgb(190 140 255 / .3); user-select: text; }
+input:focus, select:focus, button:focus-visible { box-shadow: inset 0 0 0 .2vh var(--turquoise); }
+input[type=number]::-webkit-inner-spin-button { display: none; }
+
+.btn { cursor: pointer; border-radius: 1vh; padding: .9vh 1.6vh; background: rgb(255 255 255 / .1); font: italic 800 1.7vh/1.2 var(--titre); text-transform: uppercase; white-space: nowrap; }
+.btn:hover:not(:disabled) { background: rgb(255 255 255 / .2); }
+.btn.main { background: linear-gradient(95deg, var(--violet), var(--rose) 60%, var(--peche)); }
+.btn.main:hover:not(:disabled) { background: linear-gradient(95deg, var(--violet), var(--rose) 60%, var(--peche)); filter: brightness(1.15); }
+.btn.danger { background: rgb(230 40 90 / .5); }
+.btn.sure, .line.sure { background: #fff; color: #6a1690; }
+.btn:disabled { opacity: .4; cursor: default; }
+
+/* La fenêtre. */
+.window { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 116vh; max-width: 94vw; max-height: 82vh; display: flex; flex-direction: column;
+  border: .22vh solid transparent; border-radius: 2.4vh; overflow: hidden;
+  background: linear-gradient(170deg, rgb(40 18 76 / .97), rgb(17 8 36 / .98) 62%) padding-box, linear-gradient(160deg, var(--rose), rgb(123 47 247 / .35) 45%, var(--turquoise)) border-box;
+  box-shadow: 0 2vh 6vh -1vh rgb(0 0 0 / .75); }
+.window.small { width: 66vh; }
+.head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 2vh; padding: 1.7vh 2.2vh; background: linear-gradient(100deg, #5a1fc4, var(--rose) 58%, var(--peche)); }
+.head h1 { font: italic 800 3vh/1.05 var(--titre); text-transform: uppercase; text-shadow: 0 .25vh 0 rgb(40 8 70 / .75); }
+.head p { text-shadow: 0 .1vh .5vh rgb(30 6 56 / .9); }
+.close { cursor: pointer; width: 4.2vh; height: 4.2vh; flex: none; border-radius: 50%; background: rgb(22 8 44 / .55); font-size: 2.4vh; line-height: 1; }
+.close:hover { background: #fff; color: #6a1690; }
+
+.body { padding: 1.6vh 2.2vh 2.2vh; overflow-y: auto; min-height: 0; display: flex; flex-direction: column; gap: 1vh; }
+.body::-webkit-scrollbar { width: .6vh; }
+.body::-webkit-scrollbar-thumb { background: rgb(255 255 255 / .2); border-radius: 1vh; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4vh; }
+.cols > div { display: flex; flex-direction: column; gap: 1vh; min-width: 0; }
+h2 { font: italic 800 2vh/1.2 var(--titre); text-transform: uppercase; color: var(--turquoise); margin-top: .8vh; }
+.row { display: flex; align-items: center; gap: 1vh; flex-wrap: wrap; }
+.grow { flex: 1; min-width: 0; }
+.muted { color: var(--doux); font-size: 1.55vh; }
+.price { font: italic 800 2.1vh/1 var(--titre); color: var(--turquoise); white-space: nowrap; }
+.empty { color: var(--doux); padding: 1.2vh 0; }
+
+.tabs { flex: none; display: flex; gap: .8vh; padding: 1.4vh 2.2vh 0; }
+.tabs .on { background: #fff; color: #6a1690; }
+
+/* Une ligne : une réparation, un article, un employé. */
+.line { display: flex; align-items: center; gap: 1.2vh; width: 100%; text-align: start; padding: 1vh 1.3vh; border-radius: 1.2vh; background: rgb(255 255 255 / .06); flex: none; }
+.line b { display: block; font: italic 800 1.85vh/1.2 var(--titre); text-transform: uppercase; }
+.line .btn { padding: .6vh 1.1vh; }
+.line .state { font-size: 1.55vh; color: var(--doux); white-space: nowrap; }
+button.line { cursor: pointer; }
+button.line:hover:not(:disabled):not(.sure) { background: linear-gradient(95deg, rgb(123 47 247 / .6), rgb(255 79 163 / .4)); }
+button.line:disabled { cursor: default; }
+button.line:disabled b { color: var(--doux); }
+.line.sure .muted, .line.sure .state { color: #6a1690; }
+
+.big { font: italic 800 4.6vh/1.1 var(--titre); color: var(--turquoise); }
+.log { display: grid; grid-template-columns: auto 1fr auto; gap: .5vh 1.4vh; font-size: 1.55vh; }
+.log span:nth-child(3n+1) { color: var(--doux); }
+.log span:nth-child(3n) { text-align: end; white-space: nowrap; }
+
+#progress { position: fixed; left: 50%; bottom: 14vh; transform: translateX(-50%); width: 40vh; padding: 1.2vh 1.6vh 1.4vh; border-radius: 1.4vh; background: rgb(23 10 46 / .94); }
+#progress span { font: italic 800 1.9vh/1.2 var(--titre); text-transform: uppercase; }
+#progress div { height: .8vh; margin-top: .8vh; border-radius: 1vh; background: rgb(255 255 255 / .14); overflow: hidden; }
+#progress i { display: block; height: 100%; width: 0; border-radius: 1vh; background: linear-gradient(95deg, var(--violet), var(--rose) 60%, var(--peche)); }
+
+.step { width: 3.6vh; padding: .6vh 0 !important; text-align: center; }
+.qty { min-width: 2.4vh; text-align: center; font: italic 800 2vh/1 var(--titre); }
+.line input { width: 11vh; padding: .6vh 1vh; }
+
+/* Le comptoir : les produits à gauche, le panier à droite. */
+.shop { flex-direction: row; gap: 2vh; overflow: hidden; }
+.goods { flex: 1; min-width: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1vh; align-content: start; padding-inline-end: .6vh; }
+.goods::-webkit-scrollbar, .cart .lines::-webkit-scrollbar { width: .6vh; }
+.goods::-webkit-scrollbar-thumb, .cart .lines::-webkit-scrollbar-thumb { background: rgb(255 255 255 / .2); border-radius: 1vh; }
+.card { cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: .3vh; padding: 1.1vh .8vh; border-radius: 1.4vh; background: rgb(255 255 255 / .06); text-align: center; position: relative; }
+.card:hover:not(:disabled) { background: linear-gradient(160deg, rgb(123 47 247 / .6), rgb(255 79 163 / .4)); }
+.card:disabled { opacity: .45; cursor: default; }
+.card img { width: 8.6vh; height: 8.6vh; object-fit: contain; }
+.card b { font: italic 800 1.65vh/1.15 var(--titre); text-transform: uppercase; }
+.card .muted { font-size: 1.35vh; line-height: 1.25; }
+.card .price { margin-top: auto; padding-top: .4vh; }
+.card .n { position: absolute; right: .8vh; top: .8vh; min-width: 2.8vh; padding: .3vh .7vh; border-radius: 2vh; background: var(--rose); font: 800 1.6vh/1.3 var(--police); }
+.cart { width: 36vh; flex: none; display: flex; flex-direction: column; gap: 1vh; min-height: 0; }
+.cart .lines { flex: 1; min-height: 12vh; overflow-y: auto; display: flex; flex-direction: column; gap: .7vh; }
+.cart .line { padding: .8vh 1vh; gap: .7vh; }
+.cart .line b { font-size: 1.6vh; }
+.note { padding: 1vh 1.3vh; border-radius: 1.2vh; background: rgb(45 226 230 / .12); }
+
+/* Le ticket à gratter. */
+.ticket { position: relative; width: 46vh; margin: .4vh auto 0; border-radius: 1.6vh; padding: 1.4vh; background: var(--jeu, #1f9d55); }
+.ticket .zone { position: relative; border-radius: 1vh; overflow: hidden; background: #fff8e7; color: #2a1540; }
+.ticket .cells { display: grid; grid-template-columns: repeat(3, 1fr); }
+.ticket .cells span { height: 8.4vh; display: flex; align-items: center; justify-content: center; font: italic 800 2.5vh/1 var(--titre); border: .1vh dashed rgb(42 21 64 / .25); }
+.ticket .cells .win { background: #ffe08a; }
+.ticket canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.center { text-align: center; }
+
+/* Le loto. */
+.balls { display: grid; grid-template-columns: repeat(10, 1fr); gap: .9vh; }
+.ball { cursor: pointer; aspect-ratio: 1; border-radius: 50%; background: rgb(255 255 255 / .1); font: 800 1.9vh/1 var(--police); }
+.ball:hover:not(:disabled) { background: rgb(255 255 255 / .22); }
+.ball.on { background: linear-gradient(150deg, var(--violet), var(--rose)); }
+.ball:disabled { opacity: .35; cursor: default; }
